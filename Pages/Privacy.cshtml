@@ -1,0 +1,54 @@
+﻿@page
+@model PrivacyModel
+@{
+        ViewData["Title"] = "Privacy Policy";
+}
+
+<style>
+    .emp-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-family: Arial, Helvetica, sans-serif; }
+    .emp-table th, .emp-table td { border: 1px solid #ddd; padding: 8px; }
+    .emp-table th { background: linear-gradient(90deg,#f8f9fa,#e9ecef); text-align: left; }
+    .emp-row:hover { background-color: #f1f3f5; }
+    .emp-header { display:flex; align-items:center; justify-content:space-between; }
+    .badge { background:#0078d4;color:#fff;padding:6px 10px;border-radius:6px;font-weight:600 }
+</style>
+
+<div class="emp-header">
+    <h1>@ViewData["Title"]</h1>
+    <div class="badge">Employees: <span id="emp-count">0</span></div>
+</div>
+
+<div id="employee-container">
+    <p>Loading employee data...</p>
+</div>
+
+<script>
+    async function renderEmployees(){
+        try{
+            const res = await fetch('/sampledata.json');
+            const data = await res.json();
+            const container = document.getElementById('employee-container');
+            document.getElementById('emp-count').textContent = data.length;
+            if(!data || data.length===0){ container.innerHTML = '<p>No employee data found.</p>'; return; }
+            const table = document.createElement('table');
+            table.className = 'emp-table';
+            const thead = document.createElement('thead');
+            thead.innerHTML = '<tr><th>First Name</th><th>Last Name</th><th>Hiring Date</th><th>Department</th><th>Job Title</th></tr>';
+            table.appendChild(thead);
+            const tbody = document.createElement('tbody');
+            data.forEach((e, i)=>{
+                const tr = document.createElement('tr');
+                tr.className = 'emp-row';
+                tr.innerHTML = `<td>${e.FirstName}</td><td>${e.LastName}</td><td>${e.HiringDate}</td><td>${e.Department}</td><td>${e["Job Title"]}</td>`;
+                tbody.appendChild(tr);
+            });
+            table.appendChild(tbody);
+            container.innerHTML = '';
+            container.appendChild(table);
+        }catch(err){
+            document.getElementById('employee-container').innerHTML = '<p>Error loading employee data.</p>';
+            console.error(err);
+        }
+    }
+    renderEmployees();
+</script>

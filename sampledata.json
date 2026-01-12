@@ -1,0 +1,12 @@
+[
+  { "FirstName": "Alice", "LastName": "Johnson", "HiringDate": "2019-03-12", "Department": "Engineering", "Job Title": "Senior Engineer" },
+  { "FirstName": "Bob", "LastName": "Smith", "HiringDate": "2020-07-01", "Department": "Sales", "Job Title": "Account Manager" },
+  { "FirstName": "Carol", "LastName": "Davis", "HiringDate": "2018-11-20", "Department": "HR", "Job Title": "HR Specialist" },
+  { "FirstName": "David", "LastName": "Miller", "HiringDate": "2021-01-15", "Department": "Engineering", "Job Title": "DevOps Engineer" },
+  { "FirstName": "Eve", "LastName": "Wilson", "HiringDate": "2017-06-30", "Department": "Marketing", "Job Title": "Marketing Lead" },
+  { "FirstName": "Frank", "LastName": "Garcia", "HiringDate": "2022-09-05", "Department": "Support", "Job Title": "Support Engineer" },
+  { "FirstName": "Grace", "LastName": "Martinez", "HiringDate": "2016-02-25", "Department": "Product", "Job Title": "Product Manager" },
+  { "FirstName": "Hank", "LastName": "Lopez", "HiringDate": "2015-12-12", "Department": "Finance", "Job Title": "Financial Analyst" },
+  { "FirstName": "Ivy", "LastName": "Taylor", "HiringDate": "2023-04-18", "Department": "Engineering", "Job Title": "Software Engineer" },
+  { "FirstName": "Jack", "LastName": "Anderson", "HiringDate": "2014-08-09", "Department": "Operations", "Job Title": "Operations Manager" }
+]
